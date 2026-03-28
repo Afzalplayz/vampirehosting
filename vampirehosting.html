@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VAMPIRE HOSTING™</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Poppins;
+color:white;
+background:black;
+overflow-x:hidden;
+}
+
+/* ANIMATED BG */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url('https://wallpaperaccess.com/full/2082486.jpg') center/cover no-repeat;
+filter:brightness(0.25);
+z-index:-2;
+animation:zoom 20s infinite alternate;
+}
+@keyframes zoom{
+0%{transform:scale(1)}
+100%{transform:scale(1.1)}
+}
+
+body::after{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:15px 25px;
+background:#111;
+backdrop-filter:blur(10px);
+}
+.logo{
+color:red;
+font-weight:700;
+letter-spacing:1px;
+text-shadow:0 0 10px red;
+}
+.menu-btn{
+font-size:26px;
+cursor:pointer;
+}
+
+/* MENU */
+.menu{
+position:fixed;
+right:-260px;
+top:0;
+width:260px;
+height:100%;
+background:#111;
+padding:20px;
+transition:0.4s;
+z-index:100;
+}
+.menu.active{right:0}
+.menu a{
+display:block;
+margin:20px 0;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+.menu a:hover{color:red}
+
+/* HEADER */
+header{
+text-align:center;
+padding:40px 20px;
+}
+header h1{
+color:red;
+font-size:32px;
+text-shadow:0 0 20px red;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px red}
+to{text-shadow:0 0 25px red}
+}
+
+/* SECTION */
+.section{
+padding:50px 20px;
+}
+.section h2{
+text-align:center;
+color:#ff2e2e;
+margin-bottom:25px;
+text-shadow:0 0 10px red;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+/* CARD */
+.card{
+background:rgba(17,17,17,0.9);
+border:1px solid rgba(255,0,0,0.3);
+padding:20px;
+border-radius:15px;
+transition:0.4s;
+backdrop-filter:blur(10px);
+position:relative;
+}
+.card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 0 25px red;
+}
+
+/* TEXT */
+.card h3{
+color:#ff3b3b;
+margin-bottom:10px;
+}
+.price{
+color:#ff4d4d;
+font-weight:bold;
+margin-top:10px;
+font-size:18px;
+}
+
+/* BUTTON */
+.btn{
+margin-top:15px;
+padding:10px;
+width:100%;
+border:none;
+background:linear-gradient(45deg,#ff0000,#8b0000);
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px red;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+<div class="logo">VAMPIRE HOSTING™</div>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="menu" id="menu">
+<a href="#">Home</a>
+<a href="https://panel.veltrionhost.com">Pterodactyl Panel</a>
+<a href="https://discord.gg/Wm8U4te43R">Discord</a>
+</div>
+
+<header>
+<h1>𝗩𝗔𝗠𝗣𝗜𝗥𝗘 𝗛𝗢𝗦𝗧𝗜𝗡𝗚™</h1>
+<p>Premium Minecraft Hosting</p>
+</header>
+
+<script>
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+function buy(){
+window.open("https://rzp.io/l/demo");
+}
+</script>
+
+<!-- CHEAP -->
+<div class="section">
+<h2>💀 Cheap Plans</h2>
+<div class="grid">
+<div class="card"><h3>DIRT</h3><p>2GB RAM<br>100% CPU<br>10GB SSD</p><div class="price">₹20</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>STONE</h3><p>4GB RAM<br>200% CPU<br>20GB SSD</p><div class="price">₹40</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>COAL</h3><p>8GB RAM<br>300% CPU<br>40GB SSD</p><div class="price">₹80</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>IRON</h3><p>12GB RAM<br>350% CPU<br>60GB SSD</p><div class="price">₹120</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>REDSTONE</h3><p>16GB RAM<br>400% CPU<br>80GB SSD</p><div class="price">₹160</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>LAPIS</h3><p>24GB RAM<br>500% CPU<br>120GB SSD</p><div class="price">₹240</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>GOLD</h3><p>32GB RAM<br>600% CPU<br>160GB SSD</p><div class="price">₹320</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>DIAMOND</h3><p>48GB RAM<br>700% CPU<br>240GB SSD</p><div class="price">₹480</div><button class="btn" onclick="buy()">Buy Now</button></div>
+<div class="card"><h3>NETHERITE</h3><p>64GB RAM<br>800% CPU<br>320GB SSD</p><div class="price">₹640</div><button class="btn" onclick="buy()">Buy Now</button></div>
+</div>
+</div>
+
+<!-- BUDGET -->
+<div class="section">
+<h2>⚡ Budget Plans</h2>
+<div class="grid">
+<div class="card"><h3>DIRT</h3><p>2GB RAM<br>100% CPU<br>10GB SSD</p><div class="price">₹40</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>STONE</h3><p>4GB RAM<br>200% CPU<br>20GB SSD</p><div class="price">₹80</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>COAL</h3><p>8GB RAM<br>300% CPU<br>40GB SSD</p><div class="price">₹160</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>IRON</h3><p>12GB RAM<br>350% CPU<br>60GB SSD</p><div class="price">₹240</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>REDSTONE</h3><p>16GB RAM<br>400% CPU<br>80GB SSD</p><div class="price">₹320</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>LAPIS</h3><p>24GB RAM<br>500% CPU<br>120GB SSD</p><div class="price">₹480</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>GOLD</h3><p>32GB RAM<br>600% CPU<br>160GB SSD</p><div class="price">₹640</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>DIAMOND</h3><p>48GB RAM<br>Unlimited CPU<br>240GB SSD</p><div class="price">₹960</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>NETHERITE</h3><p>64GB RAM<br>Unlimited CPU<br>320GB SSD</p><div class="price">₹1280</div><button class="btn" onclick="buy()">Buy</button></div>
+</div>
+</div>
+
+<!-- PERFORMANCE -->
+<div class="section">
+<h2>🔥 Performance Plans</h2>
+<div class="grid">
+<div class="card"><h3>DIRT</h3><p>2GB RAM<br>100% CPU<br>10GB SSD</p><div class="price">₹80</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>STONE</h3><p>4GB RAM<br>200% CPU<br>20GB SSD</p><div class="price">₹160</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>COAL</h3><p>8GB RAM<br>300% CPU<br>40GB SSD</p><div class="price">₹320</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>IRON</h3><p>12GB RAM<br>350% CPU<br>60GB SSD</p><div class="price">₹480</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>REDSTONE</h3><p>16GB RAM<br>400% CPU<br>80GB SSD</p><div class="price">₹640</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>LAPIS</h3><p>24GB RAM<br>500% CPU<br>120GB SSD</p><div class="price">₹960</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>GOLD</h3><p>32GB RAM<br>600% CPU<br>160GB SSD</p><div class="price">₹1280</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>DIAMOND</h3><p>48GB RAM<br>Unlimited CPU<br>240GB SSD</p><div class="price">₹1920</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>NETHERITE</h3><p>64GB RAM<br>Unlimited CPU<br>320GB SSD</p><div class="price">₹2560</div><button class="btn" onclick="buy()">Buy</button></div>
+</div>
+</div>
+
+<!-- VAMPIRE -->
+<div class="section">
+<h2>🩸 Vampire Plans</h2>
+<div class="grid">
+<div class="card"><h3>IRON</h3><p>6GB RAM<br>150% CPU<br>20GB NVMe</p><div class="price">₹560</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>GOLD</h3><p>8GB RAM<br>200% CPU<br>25GB NVMe</p><div class="price">₹720</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>LAPIS</h3><p>10GB RAM<br>250% CPU<br>40GB NVMe</p><div class="price">₹900</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>REDSTONE</h3><p>12GB RAM<br>300% CPU<br>60GB NVMe</p><div class="price">₹1100</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>DIAMOND</h3><p>16GB RAM<br>350% CPU<br>80GB NVMe</p><div class="price">₹1500</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>NETHERITE</h3><p>24GB RAM<br>Unlimited CPU<br>90GB NVMe</p><div class="price">₹2450</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>BEDROCK</h3><p>32GB RAM<br>Unlimited CPU<br>100GB NVMe</p><div class="price">₹3370</div><button class="btn" onclick="buy()">Buy</button></div>
+<div class="card"><h3>BARRIER</h3><p>Unlimited Everything</p><div class="price">₹4370</div><button class="btn" onclick="buy()">Buy</button></div>
+</div>
+</div>
+
+</body>
+</html>
